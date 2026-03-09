@@ -21,13 +21,14 @@
 #include "RootGM/solids/SolidMap.h"
 
 #include "TGeoBBox.h"
+#include "TGeoBaseBox.h"
 
 //_____________________________________________________________________________
 RootGM::Box::Box(const std::string& name, double hx, double hy, double hz)
   : VGM::ISolid(),
     VGM::IBox(),
     BaseVGM::VBox(),
-    fBox(new TGeoBBox(name.data(), hx / RootGM::Units::Length(),
+    fBox(new TGeoBaseBox(name.data(), hx / RootGM::Units::Length(),
       hy / RootGM::Units::Length(), hz / RootGM::Units::Length()))
 {
   /// Standard constructor to define box from parameters
@@ -40,6 +41,16 @@ RootGM::Box::Box(const std::string& name, double hx, double hy, double hz)
 
 //_____________________________________________________________________________
 RootGM::Box::Box(TGeoBBox* box, bool addInMap)
+  : VGM::ISolid(), VGM::IBox(), BaseVGM::VBox(),
+    fBox(const_cast<TGeoBaseBox*>(box->GetBoundingBox()))
+{
+  /// Standard constructor to define box from Root object
+
+  if (addInMap) RootGM::SolidMap::Instance()->AddSolid(this, fBox);
+}
+
+//_____________________________________________________________________________
+RootGM::Box::Box(TGeoBaseBox* box, bool addInMap)
   : VGM::ISolid(), VGM::IBox(), BaseVGM::VBox(), fBox(box)
 {
   /// Standard constructor to define box from Root object

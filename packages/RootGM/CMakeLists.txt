@@ -15,14 +15,20 @@
 
 #---RootGM ---------------------------------------------------------------------
 
+# TODO: Make this better in future
+add_definitions(-DROOT_USE_VECGEOM_SOLIDS)
+
 #----------------------------------------------------------------------------
 # Define installed names
 #
 set(_library_name RootGM)
 
+message(STATUS "VecGeom_INCLUDE_DIRS: ${VecGeom_INCLUDE_DIRS}")
+
 #---Include directories---------------------------------------------------------
 include_directories(
   ${CLHEP_INCLUDE_DIRS}
+  ${VecGeom_INCLUDE_DIRS}
   ${ROOT_INCLUDE_DIRS}
   ${VGM_SOURCE_DIR}/packages/VGM/include
   ${VGM_SOURCE_DIR}/packages/ClhepVGM/include

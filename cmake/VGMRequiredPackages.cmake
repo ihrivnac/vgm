@@ -13,6 +13,7 @@
 #
 # I. Hrivnacova, 04/06/2014
 
+
 #-- Geant4 (optional) ----------------------------------------------------------
 if(WITH_GEANT4)
   option(WITH_GEANT4_UIVIS "Build example with Geant4 UI and Vis drivers" ON)
@@ -27,8 +28,13 @@ endif()
 
 #-- ROOT (optional) ------------------------------------------------------------
 if(WITH_ROOT)
+  # VecGeom
+  find_package(VecGeom CONFIG REQUIRED)
+  message(STATUS "Found VecGeom: ${VecGeom_FOUND}")
+  message(STATUS "VecGeom_INCLUDE_DIRS: ${VecGeom_INCLUDE_DIRS}")
+
   find_package(ROOT CONFIG COMPONENTS Geom REQUIRED)
-  set(ROOT_DEPS ROOT::Core ROOT::Physics ROOT::Geom)
+  set(ROOT_DEPS ROOT::Core ROOT::Physics ROOT::Geom VecGeom::vecgeom )
   if(NOT WITH_GEANT4)
     # use ROOT comilation flags if not taken from Geant4
     include(${ROOT_USE_FILE})

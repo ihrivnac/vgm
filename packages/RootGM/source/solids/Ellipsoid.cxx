@@ -20,7 +20,7 @@
 #include "RootGM/common/Units.h"
 #include "RootGM/solids/SolidMap.h"
 
-#include "TGeoBBox.h"
+#include "TGeoBaseBox.h"
 #include "TGeoBoolNode.h"
 #include "TGeoCompositeShape.h"
 #include "TGeoMatrix.h"
@@ -72,7 +72,7 @@ RootGM::Ellipsoid::Ellipsoid(const std::string& name, double dx, double dy,
     origin[0] = 0.;
     origin[1] = 0.;
     origin[2] = 0.5 * (zBottomCut + zTopCut) / RootGM::Units::Length();
-    TGeoBBox* cutBox = new TGeoBBox("cutBox", 2. * dx / RootGM::Units::Length(),
+    TGeoBaseBox* cutBox = new TGeoBaseBox("cutBox", 2. * dx / RootGM::Units::Length(),
       2. * dy / RootGM::Units::Length(),
       0.5 * (zTopCut - zBottomCut) / RootGM::Units::Length(), origin);
 

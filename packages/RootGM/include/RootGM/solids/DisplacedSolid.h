@@ -24,9 +24,10 @@
 
 #include "BaseVGM/solids/VDisplacedSolid.h"
 
+#include "TGeoBaseBox.h"
+
 class TGeoCompositeShape;
 class TGeoMatrix;
-class TGeoBBox;
 class TGeoHalfSpace;
 
 namespace RootGM {
@@ -37,7 +38,7 @@ class DisplacedSolid : public BaseVGM::VDisplacedSolid
   DisplacedSolid(
     const std::string& name, VGM::ISolid* solid, TGeoMatrix* displacement);
 
-  DisplacedSolid(TGeoBBox* box);
+  DisplacedSolid(TGeoBaseBox* box);
   DisplacedSolid(TGeoHalfSpace* halfSpace);
   virtual ~DisplacedSolid();
 

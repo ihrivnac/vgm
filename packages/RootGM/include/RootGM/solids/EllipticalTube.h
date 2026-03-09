@@ -24,7 +24,7 @@
 
 #include <string>
 
-class TGeoEltu;
+#include "TGeoEltu.h"
 
 namespace RootGM {
 

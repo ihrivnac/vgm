@@ -57,6 +57,7 @@ RootGM::Trd::Trd(TGeoTrd2* trd)
   RootGM::SolidMap::Instance()->AddSolid(this, fTrd);
 }
 
+#if ! defined(ROOT_USE_VECGEOM_SOLIDS)
 //_____________________________________________________________________________
 RootGM::Trd::Trd(TGeoTrd1* trd)
   : VGM::ISolid(),
@@ -71,6 +72,7 @@ RootGM::Trd::Trd(TGeoTrd1* trd)
 
   RootGM::SolidMap::Instance()->AddSolid(this, trd);
 }
+#endif
 
 //_____________________________________________________________________________
 RootGM::Trd::Trd() : VGM::ISolid(), VGM::ITrd(), BaseVGM::VTrd()

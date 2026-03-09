@@ -21,7 +21,7 @@
 #include "RootGM/common/Units.h"
 #include "RootGM/common/transform.h"
 
-#include "TGeoBBox.h"
+#include "TGeoBaseBox.h"
 #include "TGeoPatternFinder.h"
 #include "TMath.h"
 
@@ -205,7 +205,7 @@ bool RootGM::HasReflection(const VGM::Transform& transform)
 //_____________________________________________________________________________
 TGeoHMatrix RootGM::Displacement(TGeoShape* shape)
 {
-  TGeoBBox* box = dynamic_cast<TGeoBBox*>(shape);
+  const TGeoBaseBox* box = shape->GetBoundingBox();
   if (!box) return TGeoHMatrix();
 
   const Double_t* origin = box->GetOrigin();

@@ -25,7 +25,7 @@
 #include <string>
 #include <vector>
 
-class TGeoArb8;
+#include "TGeoArb8.h"
 
 namespace RootGM {
 

@@ -53,6 +53,8 @@
 
 #include "RVersion.h"
 #include "TGeoArb8.h"
+#include "TGeoBBox.h"
+#include "TGeoBaseBox.h"
 #include "TGeoCompositeShape.h"
 #include "TGeoCone.h"
 #include "TGeoEltu.h"
@@ -160,19 +162,24 @@ VGM::ISolid* RootGM::Factory::ImportSolid(TGeoShape* shape)
     std::cout << shape->GetName() << std::endl;
   }
 
-  TGeoBBox* box = dynamic_cast<TGeoBBox*>(shape);
-  if (box && std::string(shape->ClassName()) == std::string("TGeoBBox")) {
+  TGeoBaseBox* baseBox = dynamic_cast<TGeoBaseBox*>(shape);
+  if (baseBox && std::string(shape->ClassName()) == std::string("TGeoBaseBox")) {
 
     // Import box if it has not offset defined
-    const Double_t* origin = box->GetOrigin();
+    const Double_t* origin = baseBox->GetOrigin();
     if (!origin || (origin[0] == 0.0 && origin[1] == 0.0 && origin[2] == 0.0)) {
 
       // Import box itself
-      return Register(new RootGM::Box(box));
+      return Register(new RootGM::Box(baseBox));
     }
 
     // Import box with offset via displaced solid
-    return Register(new RootGM::DisplacedSolid(box));
+    return Register(new RootGM::DisplacedSolid(baseBox));
+  }
+
+  TGeoBBox* box = dynamic_cast<TGeoBBox*>(shape);
+  if (box) {
+    return Register(new RootGM::Box(box));
   }
 
   TGeoConeSeg* cons = dynamic_cast<TGeoConeSeg*>(shape);

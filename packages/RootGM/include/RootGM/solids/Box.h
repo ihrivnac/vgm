@@ -24,7 +24,9 @@
 
 #include <string>
 
-class TGeoBBox;
+#include "TGeoBBox.h"
+
+class TGeoBaseBox;
 
 namespace RootGM {
 
@@ -33,6 +35,7 @@ class Box : public BaseVGM::VBox
  public:
   Box(const std::string& name, double hx, double hy, double hz);
   Box(TGeoBBox* box, bool addInMap = true);
+  Box(TGeoBaseBox* box, bool addInMap = true);
   virtual ~Box();
 
   // methods
@@ -46,7 +49,7 @@ class Box : public BaseVGM::VBox
   Box(const Box& rhs);
 
  private:
-  TGeoBBox* fBox;
+  TGeoBaseBox* fBox;
 };
 
 } // namespace RootGM

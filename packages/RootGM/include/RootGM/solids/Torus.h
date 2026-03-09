@@ -24,7 +24,7 @@
 
 #include <string>
 
-class TGeoTorus;
+#include "TGeoTorus.h"
 
 namespace RootGM {
 

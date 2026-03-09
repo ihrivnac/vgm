@@ -25,7 +25,7 @@
 #include <string>
 #include <vector>
 
-class TGeoXtru;
+#include "TGeoXtru.h"
 
 namespace RootGM {
 

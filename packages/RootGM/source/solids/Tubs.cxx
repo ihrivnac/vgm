@@ -43,8 +43,19 @@ RootGM::Tubs::Tubs(const std::string& name, double rin, double rout, double hz,
 }
 
 //_____________________________________________________________________________
-RootGM::Tubs::Tubs(TGeoTube* tubs)
+RootGM::Tubs::Tubs(TGeoTubeSeg* tubs)
   : VGM::ISolid(), VGM::ITubs(), BaseVGM::VTubs(), fTubs(tubs)
+{
+  /// Standard constructor to define tubs from Root object
+
+  RootGM::SolidMap::Instance()->AddSolid(this, fTubs);
+}
+
+//_____________________________________________________________________________
+RootGM::Tubs::Tubs(TGeoTube* tube)
+  : VGM::ISolid(), VGM::ITubs(), BaseVGM::VTubs(),
+    fTubs(new TGeoTubeSeg(tube->GetRmin(), tube->GetRmax(), tube->GetDz(), 0., 360.))
+    // TO DO: we should handle deleting of new object
 {
   /// Standard constructor to define tubs from Root object
 

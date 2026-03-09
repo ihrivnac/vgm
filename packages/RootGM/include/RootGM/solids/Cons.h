@@ -24,7 +24,7 @@
 
 #include <string>
 
-class TGeoCone;
+#include "TGeoCone.h"
 
 namespace RootGM {
 
@@ -34,6 +34,7 @@ class Cons : public BaseVGM::VCons
   Cons(const std::string& name, double rin1, double rout1, double rin2,
     double rout2, double hz, double sphi, double dphi);
   Cons(TGeoCone* cons);
+  Cons(TGeoConeSeg* cons);
   virtual ~Cons();
 
   // methods
@@ -51,7 +52,7 @@ class Cons : public BaseVGM::VCons
   Cons(const Cons& rhs);
 
  private:
-  TGeoCone* fCons;
+  TGeoConeSeg* fCons;
 };
 
 } // namespace RootGM

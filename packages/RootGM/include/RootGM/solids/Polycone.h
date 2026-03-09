@@ -24,7 +24,7 @@
 
 #include <string>
 
-class TGeoPcon;
+#include "TGeoPcon.h"
 
 namespace RootGM {
 

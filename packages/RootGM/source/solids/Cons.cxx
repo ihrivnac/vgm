@@ -48,6 +48,17 @@ RootGM::Cons::Cons(const std::string& name, double rin1, double rout1,
 
 //_____________________________________________________________________________
 RootGM::Cons::Cons(TGeoCone* cons)
+  : VGM::ISolid(), VGM::ICons(), BaseVGM::VCons(),
+    fCons(new TGeoConeSeg(cons->GetDz(), cons->GetRmin1(), cons->GetRmax1(), cons->GetRmin2(), cons->GetRmax2(), 0., 360.))
+    // TO DO: we should handle deleting of new object
+{
+  /// Standard constructor to define cons from Root object
+
+  RootGM::SolidMap::Instance()->AddSolid(this, fCons);
+}
+
+//_____________________________________________________________________________
+RootGM::Cons::Cons(TGeoConeSeg* cons)
   : VGM::ISolid(), VGM::ICons(), BaseVGM::VCons(), fCons(cons)
 {
   /// Standard constructor to define cons from Root object

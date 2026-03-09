@@ -22,9 +22,10 @@
 
 #include "BaseVGM/solids/VCtubs.h"
 
+#include "TGeoTube.h"
+
 #include <string>
 
-class TGeoCtub;
 
 namespace RootGM {
 

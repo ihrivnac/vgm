@@ -20,8 +20,6 @@
 #include "RootGM/common/Units.h"
 #include "RootGM/solids/SolidMap.h"
 
-#include "TGeoTube.h"
-
 //_____________________________________________________________________________
 RootGM::Ctubs::Ctubs(const std::string& name, double rin, double rout,
   double hz, double sphi, double dphi, double nxlow, double nylow, double nzlow,

@@ -24,7 +24,7 @@
 
 #include <string>
 
-class TGeoHype;
+#include "TGeoHype.h"
 
 namespace RootGM {
 

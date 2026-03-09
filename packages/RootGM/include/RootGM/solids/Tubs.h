@@ -24,7 +24,7 @@
 
 #include <string>
 
-class TGeoTube;
+#include "TGeoTube.h"
 
 namespace RootGM {
 
@@ -34,6 +34,7 @@ class Tubs : public BaseVGM::VTubs
   Tubs(const std::string& name, double rin, double rout, double hz, double sphi,
     double dphi);
   Tubs(TGeoTube* tubs);
+  Tubs(TGeoTubeSeg* tubs);
   virtual ~Tubs();
 
   // methods
@@ -49,7 +50,7 @@ class Tubs : public BaseVGM::VTubs
   Tubs(const Tubs& rhs);
 
  private:
-  TGeoTube* fTubs;
+  TGeoTubeSeg* fTubs;
 };
 
 } // namespace RootGM

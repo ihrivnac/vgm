@@ -67,7 +67,7 @@ RootGM::DisplacedSolid::DisplacedSolid(
 }
 
 //_____________________________________________________________________________
-RootGM::DisplacedSolid::DisplacedSolid(TGeoBBox* box)
+RootGM::DisplacedSolid::DisplacedSolid(TGeoBaseBox* box)
   : VGM::ISolid(),
     VGM::IDisplacedSolid(),
     BaseVGM::VDisplacedSolid(),

@@ -24,7 +24,7 @@
 
 #include <string>
 
-class TGeoSphere;
+#include "TGeoSphere.h"
 
 namespace RootGM {
 

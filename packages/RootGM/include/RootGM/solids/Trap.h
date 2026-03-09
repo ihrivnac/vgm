@@ -24,7 +24,7 @@
 
 #include <string>
 
-class TGeoTrap;
+#include "TGeoArb8.h"
 
 namespace RootGM {
 

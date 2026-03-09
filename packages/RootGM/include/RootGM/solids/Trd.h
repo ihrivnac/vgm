@@ -24,8 +24,8 @@
 
 #include <string>
 
-class TGeoTrd1;
-class TGeoTrd2;
+#include "TGeoTrd1.h"
+#include "TGeoTrd2.h"
 
 namespace RootGM {
 
@@ -35,7 +35,9 @@ class Trd : public BaseVGM::VTrd
   Trd(const std::string& name, double hx1, double hx2, double hy1, double hy2,
     double hz);
   Trd(TGeoTrd2* trd);
+#if ! defined(ROOT_USE_VECGEOM_SOLIDS)
   Trd(TGeoTrd1* trd);
+#endif
   virtual ~Trd();
 
   // methods
